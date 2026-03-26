@@ -5,7 +5,7 @@ import * as path from 'node:path';
 import * as os from 'node:os';
 
 const BUFFER_CAPACITY = 64 * 1024; // 64KB
-const TEMP_DIR = path.join(os.homedir(), '.c-ext', 'temp');
+const TEMP_DIR = path.join(os.homedir(), '.debug-anything', 'temp');
 const BUFFER_FILE = path.join(TEMP_DIR, 'log-buffer.raw');
 const PID_FILE = path.join(TEMP_DIR, 'daemon.pid');
 

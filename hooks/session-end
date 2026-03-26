@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-TEMP_DIR="${HOME}/.c-ext/temp"
+TEMP_DIR="${HOME}/.debug-anything/temp"
 
 if [ -f "${TEMP_DIR}/daemon.pid" ]; then
   PID=$(cat "${TEMP_DIR}/daemon.pid")

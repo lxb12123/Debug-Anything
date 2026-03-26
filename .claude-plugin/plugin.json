@@ -1,5 +1,5 @@
 {
-  "name": "c-ext",
-  "description": "Sensory expansion for Claude: mobile emulators, native apps, and background terminal logs",
+  "name": "debug-anything",
+  "description": "Fix Claude Code's blind spots — see emulators, native apps, and terminal logs",
   "version": "0.1.0"
 }

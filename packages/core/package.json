@@ -1,11 +1,11 @@
 {
-  "name": "@c-ext/core",
+  "name": "@debug-anything/core",
   "version": "0.1.0",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
-    "c-ext": "dist/index.js"
+    "debug-anything": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",

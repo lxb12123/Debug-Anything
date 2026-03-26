@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
 PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 CORE_DIST="${PLUGIN_ROOT}/packages/core/dist"
-TEMP_DIR="${HOME}/.c-ext/temp"
+TEMP_DIR="${HOME}/.debug-anything/temp"
 
 mkdir -p "${TEMP_DIR}"
 
@@ -17,7 +17,7 @@ if [ -f "${TEMP_DIR}/daemon.pid" ]; then
 {
   "hookSpecificOutput": {
     "hookEventName": "SessionStart",
-    "additionalContext": "<c-ext-status>Log daemon running (PID ${PID}). Commands available: /repair-snap, /repair-log, /repair-view</c-ext-status>"
+    "additionalContext": "<debug-anything>Log daemon running (PID ${PID}). Commands available: /repair-snap, /repair-log, /repair-view</debug-anything>"
   }
 }
 EOF
@@ -36,7 +36,7 @@ cat <<EOF
 {
   "hookSpecificOutput": {
     "hookEventName": "SessionStart",
-    "additionalContext": "<c-ext-status>C-EXT plugin active. Log daemon started. Commands: /repair-snap, /repair-log, /repair-view</c-ext-status>"
+    "additionalContext": "<debug-anything>Debug Anything active. Log daemon started. Commands: /repair-snap, /repair-log, /repair-view</debug-anything>"
   }
 }
 EOF
