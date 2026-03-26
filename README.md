@@ -10,6 +10,10 @@
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/Claude_Code-Plugin-8A2BE2?style=for-the-badge" alt="Claude Code Plugin" /></a>
 </p>
 
+<p align="center">
+  <img src="assets/hero.svg" alt="Debug Anything — Fix Claude Code's blind spots" width="800" />
+</p>
+
 ---
 
 > [!TIP]
@@ -232,6 +236,16 @@ Please open an issue first for major changes so we can discuss the approach.
 <p align="center">
   <strong>Stop debugging blind. Start seeing everything.</strong>
 </p>
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=anthropics%2Fdebug-anything&type=Date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=anthropics/debug-anything&type=Date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=anthropics/debug-anything&type=Date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=anthropics/debug-anything&type=Date&legend=top-left" />
+ </picture>
+</a>
 
 <p align="center">
   MIT License &copy; Debug Anything Contributors
