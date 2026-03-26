@@ -1,0 +1,9 @@
+{
+  "name": "c-ext",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cd packages/core && npm run build",
+    "test": "cd packages/core && npx vitest run"
+  }
+}
