@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+TEMP_DIR="${HOME}/.c-ext/temp"
+
+if [ -f "${TEMP_DIR}/daemon.pid" ]; then
+  PID=$(cat "${TEMP_DIR}/daemon.pid")
+  kill "$PID" 2>/dev/null || true
+  rm -f "${TEMP_DIR}/daemon.pid"
+fi
+
+exit 0

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)"
+PLUGIN_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+CORE_DIST="${PLUGIN_ROOT}/packages/core/dist"
+TEMP_DIR="${HOME}/.c-ext/temp"
+
+mkdir -p "${TEMP_DIR}"
+
+# Check if daemon is already running
+if [ -f "${TEMP_DIR}/daemon.pid" ]; then
+  PID=$(cat "${TEMP_DIR}/daemon.pid")
+  if kill -0 "$PID" 2>/dev/null; then
+    # Daemon already running, just inject context
+    cat <<EOF
+{
+  "hookSpecificOutput": {
+    "hookEventName": "SessionStart",
+    "additionalContext": "<c-ext-status>Log daemon running (PID ${PID}). Commands available: /repair-snap, /repair-log, /repair-view</c-ext-status>"
+  }
+}
+EOF
+    exit 0
+  fi
+fi
+
+# Start the log daemon in background
+if [ -f "${CORE_DIST}/log-daemon.js" ]; then
+  nohup node "${CORE_DIST}/log-daemon.js" < /dev/null > /dev/null 2>&1 &
+  DAEMON_PID=$!
+  echo "${DAEMON_PID}" > "${TEMP_DIR}/daemon.pid"
+fi
+
+cat <<EOF
+{
+  "hookSpecificOutput": {
+    "hookEventName": "SessionStart",
+    "additionalContext": "<c-ext-status>C-EXT plugin active. Log daemon started. Commands: /repair-snap, /repair-log, /repair-view</c-ext-status>"
+  }
+}
+EOF
+
+exit 0
